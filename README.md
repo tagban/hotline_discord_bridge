@@ -46,6 +46,7 @@ It runs in Docker and stays up on its own:
 | `hotline_host`, `hotline_port` | The Hotline server |
 | `hotline_login`, `hotline_password` | An account there; empty joins as a guest |
 | `bridge_nickname`, `hotline_icon` | Its name and icon in the Hotline user list |
+| `hotline_chat_prefix` | How relayed lines start in Hotline chat, after the bridge's own name: `{source} \| {author}: ` by default (`Relay: Discord \| Name: message`). A bridge named `Discord` can use `{author}: ` (`Discord: Name: message`) |
 | `use_hotline_icons`, `icon_url_base` | Speakers' Hotline icons as their Discord pictures |
 | `icon_public_url`, `icon_server_port` | Square avatars: the bridge crops Hotline's wide banner icons to their left end (the actual icon), enlarges them sharply to 128 × 128 and serves them at this address, e.g. `http://your-server:54232/icons/`. Empty uses the icons as they are |
 | `translate_hotline_faces` | `:)` → 🙂 on the way to Discord |

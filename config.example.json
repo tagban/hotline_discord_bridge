@@ -11,6 +11,7 @@
     "hotline_login": "",
     "hotline_password": "",
     "bridge_nickname": "Relay",
+    "hotline_chat_prefix": "{source} | {author}: ",
     "hotline_icon": 128,
     "use_hotline_icons": true,
     "icon_url_base": "http://hlwiki.com/ik0ns/",
