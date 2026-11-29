@@ -454,3 +454,19 @@ def test_a_split_upload_numbers_its_first_part():
         assert ("upload", data) in sent, "the server did not get the picture back whole"
 
     asyncio.run(run())
+
+
+def test_chat_prefix_is_a_setting():
+    """hotline_chat_prefix sets how relayed lines start; {source} and {author} are filled in."""
+    async def run():
+        default, short = FakeHotline(), FakeHotline()
+        await bridge_with(default).relay("Pat", "Discord", "hi", 134)
+        await bridge_with(short, hotline_chat_prefix="{author}: ").relay("Pat", "Discord", "hi", 134)
+        assert [t for t, _ in default.sent] == ["Discord | Pat: hi"]
+        assert [t for t, _ in short.sent] == ["Pat: hi"]
+        # An author's name is text, never part of the template.
+        odd = FakeHotline()
+        await bridge_with(odd, hotline_chat_prefix="{author}: ").relay("{source}", "Discord", "x", 134)
+        assert [t for t, _ in odd.sent] == ["{source}: x"]
+
+    asyncio.run(run())

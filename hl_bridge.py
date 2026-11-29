@@ -187,6 +187,11 @@ def discord_message_text(msg) -> str:
     return text
 
 
+# How a line from Discord (or the web) starts in Hotline chat. Hotline shows the bridge's own
+# nickname before it, so a bridge named after its source can leave {source} out: "{author}: ".
+DEFAULT_CHAT_PREFIX = "{source} | {author}: "
+
+
 def hotline_lines(prefix: str, text: str) -> list[str]:
     """One message as Hotline chat lines, each short enough for every client."""
     out = []
@@ -539,7 +544,9 @@ class Bridge(discord.Client):
                     # One upload per account every few seconds: the rest would be refused too.
                     log.warning("Image to Hotline: %s", e)
                     break
-            prefix = f"{source} | {author}: "
+            # hotline_chat_prefix: {source} first, so an author named "{source}" stays as is.
+            prefix = (str(self.c.get("hotline_chat_prefix", DEFAULT_CHAT_PREFIX))
+                      .replace("{source}", source).replace("{author}", author))
             out = [(line, None) for line in hotline_lines(prefix, hotline_text(
                 text + "".join(f" {a.url}" for a in attachments if a.url not in images)))]
             for url, media in images.items():
